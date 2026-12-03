@@ -1,0 +1,6 @@
+# Venue badges for a BibTeX-driven publications list (not used by the projects page).
+# Example:
+#
+# "NeurIPS":
+#   url: https://neurips.cc/
+#   color: "#007bff"

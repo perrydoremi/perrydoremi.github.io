@@ -1,0 +1,44 @@
+{% comment %}
+  The project list: one row per file in `_projects/`, thumbnail on the left and
+  title / authors / venue / links on the right. Newest year first; within a year,
+  lower `importance` first.
+
+  Include it as `project_list.liquid` for every project, grouped by year, with a
+  "By date / Selected" switch (see `_pages/projects.md`), or with the parameter
+  `selected_only=true` for one plain list of the projects marked `selected: true`
+  (see `_pages/about.md`).
+
+  The fields a project can set are documented in `_projects/1_project.md`.
+{% endcomment %}
+{% assign project_groups = site.projects | group_by: 'year' | sort: 'name' | reverse %}
+<div class="project-list">
+  {% if include.selected_only %}
+    <ol class="project-entries">
+      {% for group in project_groups %}
+        {% assign group_projects = group.items | sort: 'importance', 'last' %}
+        {% for project in group_projects %}
+          {% if project.selected %}
+            {% include project_row.liquid project=project %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    </ol>
+  {% else %}
+    <div class="project-views" role="group" aria-label="Projects view" hidden>
+      <button type="button" aria-pressed="true" data-view="all">By date</button>
+      <button type="button" aria-pressed="false" data-view="selected">Selected</button>
+    </div>
+    {% for group in project_groups %}
+      {% assign group_projects = group.items | sort: 'importance', 'last' %}
+      {% if group.name != '' %}
+        <h2 class="project-year">{{ group_projects.first.year }}</h2>
+      {% endif %}
+      <ol class="project-entries">
+        {% for project in group_projects %}
+          {% include project_row.liquid project=project %}
+        {% endfor %}
+      </ol>
+    {% endfor %}
+  {% endif %}
+</div>
+<script defer src="{{ '/assets/js/projects.js' | relative_url }}"></script>

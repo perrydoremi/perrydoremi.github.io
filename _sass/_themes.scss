@@ -1,0 +1,235 @@
+/*******************************************************************************
+ * Themes
+ *
+ * Local override of the `_themes.scss` shipped by the al_folio_core gem
+ * (copied from al_folio_core 1.0.15). Only the colour tokens differ: a
+ * white / near-black / blue palette. Change the `$home-*` values below to
+ * recolour the whole site.
+ ******************************************************************************/
+@use "variables" as v;
+@use "sass:color";
+@use "homepage";
+
+// Light mode
+$home-blue: #007bff; // links, accents
+$home-blue-hover: #0056b3; // link hover
+$home-ink: #212529; // body text
+$home-muted: #6c757d; // secondary text
+$home-rule: #dee2e6; // borders and dividers
+$home-surface: #f8f9fa; // thumbnail and code backgrounds
+$home-paper: #ffffff; // page background
+
+// Dark mode — the same blue family on Bootstrap's dark greys
+$home-dark-blue: #4da3ff;
+$home-dark-blue-hover: #80bdff;
+$home-dark-ink: #dee2e6;
+$home-dark-muted: #adb5bd;
+$home-dark-rule: #3d4349;
+$home-dark-surface: #2b3035;
+$home-dark-paper: #212529;
+
+:root {
+  color-scheme: light;
+  --global-bg-color: #{$home-paper};
+  --global-code-bg-color: #{rgba($home-blue, 0.05)};
+  --global-text-color: #{$home-ink};
+  --global-text-color-light: #{$home-muted};
+  --global-theme-color: #{$home-blue};
+  --global-hover-color: #{$home-blue-hover};
+  --global-hover-text-color: #{v.$white-color};
+  --global-footer-bg-color: #{$home-paper};
+  --global-footer-text-color: #{$home-muted};
+  --global-footer-link-color: #{$home-blue};
+  --global-distill-app-color: #{$home-muted};
+  --global-divider-color: #{$home-rule};
+  --global-card-bg-color: #{$home-paper};
+  --global-highlight-color: #{$home-blue-hover};
+  --global-surface-color: #{$home-surface};
+  --global-back-to-top-bg-color: rgba(
+    #{color.channel(v.$black-color, "red", v.$space: rgb)},
+    #{color.channel(v.$black-color, "green", v.$space: rgb)},
+    #{color.channel(v.$black-color, "blue", v.$space: rgb)},
+    0.4
+  );
+  --global-back-to-top-text-color: #{v.$white-color};
+  --global-newsletter-bg-color: #{v.$white-color};
+  --global-newsletter-text-color: #{v.$black-color};
+
+  --global-tip-block: #42b983;
+  --global-tip-block-bg: #e2f5ec;
+  --global-tip-block-text: #215d42;
+  --global-tip-block-title: #359469;
+  --global-warning-block: #e7c000;
+  --global-warning-block-bg: #fff8d8;
+  --global-warning-block-text: #6b5900;
+  --global-warning-block-title: #b29400;
+  --global-danger-block: #c00;
+  --global-danger-block-bg: #ffe0e0;
+  --global-danger-block-text: #600;
+  --global-danger-block-title: #c00;
+
+  #light-toggle-system {
+    display: inline-block;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  .only-light {
+    display: block;
+  }
+
+  .only-dark {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+    bottom: v.$back-to-top-bottom;
+    right: v.$back-to-top-right;
+    height: v.$back-to-top-height;
+    width: v.$back-to-top-width;
+    z-index: v.$back-to-top-z-index;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-bg-color: #{$home-dark-paper};
+  --global-code-bg-color: #{$home-dark-surface};
+  --global-text-color: #{$home-dark-ink};
+  --global-text-color-light: #{$home-dark-muted};
+  --global-theme-color: #{$home-dark-blue};
+  --global-hover-color: #{$home-dark-blue-hover};
+  --global-hover-text-color: #{$home-dark-paper};
+  --global-footer-bg-color: #{$home-dark-paper};
+  --global-footer-text-color: #{$home-dark-muted};
+  --global-footer-link-color: #{$home-dark-blue};
+  --global-distill-app-color: #{$home-dark-muted};
+  --global-divider-color: #{$home-dark-rule};
+  --global-card-bg-color: #{$home-dark-surface};
+  --global-highlight-color: #{$home-dark-blue-hover};
+  --global-surface-color: #{$home-dark-surface};
+  --global-back-to-top-bg-color: rgba(
+    #{color.channel(v.$white-color, "red", v.$space: rgb)},
+    #{color.channel(v.$white-color, "green", v.$space: rgb)},
+    #{color.channel(v.$white-color, "blue", v.$space: rgb)},
+    0.5
+  );
+  --global-back-to-top-text-color: #{v.$black-color};
+  --global-newsletter-bg-color: #{v.$grey-color-light};
+  --global-newsletter-text-color: #{v.$grey-color-dark};
+
+  --global-tip-block: #42b983;
+  --global-tip-block-bg: #215d42;
+  --global-tip-block-text: #beffe2;
+  --global-tip-block-title: #e2f5ec;
+  --global-warning-block: #e7c000;
+  --global-warning-block-bg: #6b5900;
+  --global-warning-block-text: #fff2af;
+  --global-warning-block-title: #fff8d8;
+  --global-danger-block: #c00;
+  --global-danger-block-bg: #600;
+  --global-danger-block-text: #ffb9b9;
+  --global-danger-block-title: #ffe0e0;
+
+  .only-light {
+    display: none;
+  }
+
+  .only-dark {
+    display: block;
+  }
+}
+
+html[data-theme-setting="dark"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: inline-block;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+  }
+}
+
+html[data-theme-setting="light"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: inline-block;
+  }
+}
+
+.fa-half-sun-moon {
+  position: relative;
+  display: inline-block;
+
+  --fa-font: var(--fa-font-solid);
+  speak: none;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  width: 1em;
+  height: 1em;
+}
+
+.fa-half-sun-moon::before,
+.fa-half-sun-moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: -0.5px;
+  bottom: -0.5px;
+  text-align: center;
+  line-height: 1em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  font: var(--fa-font);
+}
+
+/* Left half: MOON */
+.fa-half-sun-moon::before {
+  content: "\f111";
+  color: var(--global-text-color);
+  clip-path: polygon(0 0, calc(50% - 0.5px) 0, calc(50% - 0.5px) 100%, 0 100%);
+}
+
+/* Right half: SUN */
+.fa-half-sun-moon::after {
+  content: "\f185";
+  color: var(--global-text-color);
+  clip-path: polygon(calc(50% + 0.5px) 0, 100% 0, 100% 100%, calc(50% + 0.5px) 100%);
+  right: -1.5px; /* slight overflow to avoid right-edge clipping */
+  transform: translateX(-1px); /* visually re-center the sun half */
+}
+
+#light-toggle:hover .fa-half-sun-moon::before {
+  color: var(--global-theme-color);
+}
+
+#light-toggle:hover .fa-half-sun-moon::after {
+  color: var(--global-theme-color);
+}

@@ -1,0 +1,7 @@
+# Links for coauthor names in a BibTeX-driven publications list (not used by the
+# projects page, where a link is set per author in the project file).
+# Key: last name in lower case. Example:
+#
+# "doe":
+#   - firstname: ["Jane", "J."]
+#     url: https://example.com

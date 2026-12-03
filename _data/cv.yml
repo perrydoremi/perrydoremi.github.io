@@ -1,0 +1,64 @@
+# CV data in RenderCV format, shown on the CV page (_pages/cv.md).
+# Fill in what applies. A section appears on the page once it is uncommented and has at least one entry.
+cv:
+  name: Ruiming Du
+  label: PhD candidate
+  email: rd579@cornell.edu
+  # location: # TODO: City, State
+  website: https://perrydoremi.github.io
+  # summary: # TODO: one or two sentences about you
+
+  # social_networks:
+  #   - network: GitHub
+  #     username: # TODO
+  #   - network: LinkedIn
+  #     username: # TODO
+
+  sections:
+    Education:
+      - institution: Cornell University
+        studyType: PhD
+        area: "" # TODO: your field of study
+        # location: # TODO: City, State
+        # start_date: # TODO: e.g. 2022
+        # end_date: # leave out while ongoing; shown as "Present"
+        # highlights:
+        #   - # TODO: advisor, thesis topic, ...
+
+    #  - institution: # TODO: earlier degree
+    #    studyType: # e.g. BS, MS
+    #    area:
+    #    start_date:
+    #    end_date:
+
+    # Experience:
+    #   - company: # TODO
+    #     position:
+    #     location:
+    #     start_date:
+    #     end_date:
+    #     summary:
+    #     highlights:
+    #       -
+
+    # Awards:
+    #   - title: # TODO
+    #     date:
+    #     awarder:
+    #     summary:
+
+    # Publications:
+    #   - title: # TODO
+    #     authors:
+    #       - Ruiming Du
+    #     publisher:
+    #     releaseDate:
+    #     url:
+
+    # Skills:
+    #   - name: # TODO
+    #     keywords: ""
+
+    # Languages:
+    #   - name: # TODO
+    #     summary: ""

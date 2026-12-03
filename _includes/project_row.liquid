@@ -1,0 +1,113 @@
+{% comment %}
+  One row of the project list. Called from `project_list.liquid` with `project=<a document from _projects/>`.
+  Every field except `title` is optional; a field left empty is simply not shown.
+{% endcomment %}
+{% assign project = include.project %}
+{% assign self_name = site.first_name | append: ' ' | append: site.last_name %}
+{% assign project_body = project.content | strip %}
+<li
+  class="project-entry"
+  {% if project.selected %}
+    data-selected
+  {% endif %}
+>
+  <div class="project-thumb">
+    {% if project.img %}
+      {% if project.img contains '://' %}
+        {% assign thumb_url = project.img %}
+      {% else %}
+        {% assign thumb_url = project.img | relative_url %}
+      {% endif %}
+      {% assign thumb_extension = project.img | split: '.' | last | split: '?' | first | downcase %}
+      {% if thumb_extension == 'mp4' or thumb_extension == 'webm' %}
+        <video src="{{ thumb_url }}" autoplay loop muted playsinline></video>
+      {% else %}
+        <img src="{{ thumb_url }}" alt="" loading="lazy" decoding="async">
+      {% endif %}
+    {% else %}
+      <div class="project-thumb-empty" aria-hidden="true"></div>
+    {% endif %}
+  </div>
+
+  <div class="project-body">
+    <div class="project-title">
+      {% if project.redirect %}
+        {% if project.redirect contains '://' %}
+          <a href="{{ project.redirect }}">{{ project.title }}</a>
+        {% else %}
+          <a href="{{ project.redirect | relative_url }}">{{ project.title }}</a>
+        {% endif %}
+      {% elsif project_body != '' %}
+        <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+      {% else %}
+        {{ project.title }}
+      {% endif %}
+    </div>
+
+    {% if project.authors %}
+      <div class="project-authors">
+        {% for author in project.authors %}
+          {% assign author_name = author.name | default: author %}
+          {% assign author_plain = author_name | remove: '*' | remove: '†' | strip %}
+          {% if author_plain == self_name %}
+            <span class="me">{{ author_name }}</span>
+            {%- unless forloop.last %},{% endunless %}
+          {% elsif author.url %}
+            <a href="{{ author.url }}">{{ author_name }}</a>
+            {%- unless forloop.last %},{% endunless %}
+          {% else %}
+            {{ author_name -}}
+            {%- unless forloop.last %},{% endunless %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if project.venue or project.year %}
+      <div class="project-venue">
+        {% if project.venue -%}
+          <em>{{ project.venue }}</em>
+          {%- if project.year %},{% endif -%}
+        {%- endif %}
+        {{ project.year }}
+      </div>
+    {% endif %}
+
+    {% if project.note %}
+      <div class="project-note">{{ project.note }}</div>
+    {% endif %}
+
+    {% if project.description %}
+      <p class="project-description">{{ project.description }}</p>
+    {% endif %}
+
+    <div class="project-links">
+      {% for link in project.links %}
+        {% if link.url %}
+          {% if link.url contains '://' %}
+            <a href="{{ link.url }}">{{ link.name }}</a>
+          {% else %}
+            <a href="{{ link.url | relative_url }}">{{ link.name }}</a>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if project.abstract %}
+        <button type="button" data-panel="abstract" aria-expanded="false">Abstract</button>
+      {% endif %}
+      {% if project.bibtex %}
+        <button type="button" data-panel="bibtex" aria-expanded="false">BibTeX</button>
+      {% endif %}
+    </div>
+
+    {% if project.abstract %}
+      <div class="project-panel" data-panel="abstract" hidden>
+        <p>{{ project.abstract }}</p>
+      </div>
+    {% endif %}
+    {% if project.bibtex %}
+      <div class="project-panel" data-panel="bibtex" hidden>
+        <pre><code>{{ project.bibtex | strip | escape }}</code></pre>
+      </div>
+    {% endif %}
+  </div>
+</li>

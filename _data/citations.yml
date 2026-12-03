@@ -1,0 +1,5 @@
+# Google Scholar citation counts, written by bin/update_scholar_citations.py
+# (needs scholar_userid in _data/socials.yml). Empty until that script runs.
+metadata:
+  last_updated:
+papers: {}
