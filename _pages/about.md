@@ -28,7 +28,7 @@ I’m Ruiming Du, a PhD candidate at [Cornell University](https://www.cornell.ed
 
 Before coming to Cornell, I earned a master’s degree in agricultural engineering from Zhejiang University and a bachelor’s degree in mechanical engineering from China Agricultural University.
 
-I play badminton, I like drawing, and previously I’m the world’s top 1.1% mage of WOW Mythic+ ([rank 3,999/363,653](https://raiderio.com/characters/us/illidan/Tyrandom?season=season-tww-2)) in TWW Season 2.
+Outside research, I play badminton, I like drawing, and I used to be the best frost mage in Mythic+ in World of Warcraft, [ranked 166th in the world](https://raiderio.com/characters/us/illidan/Tyrandom?season=season-tww-2) among frost mages (top 0.1%) in TWW season 2 (5th in the realm!).
 
 {% include contact_links.liquid %}
 
