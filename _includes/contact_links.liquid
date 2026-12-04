@@ -1,0 +1,35 @@
+{% comment %}
+  The contact links on the about page: one row of "icon + label" text links,
+  placed under the biography (see `_pages/about.md`).
+
+  The links come from `_data/socials.yml` and are shown in the order they are
+  written there. A key that is commented out or left empty is not shown.
+  The optional `contact_note` from `_config.yml` is shown under the row.
+{% endcomment %}
+<p class="contact-links">
+  {% for social in site.data.socials %}
+    {% assign key = social[0] %}
+    {% assign value = social[1] %}
+    {% if value %}
+      {% case key %}
+        {% when 'email' %}
+          <a href="mailto:{{ value | encode_email }}"><i class="fa-regular fa-envelope-open" aria-hidden="true"></i>Email</a>
+        {% when 'github_username' %}
+          <a href="https://github.com/{{ value }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+        {% when 'linkedin_username' %}
+          <a href="https://www.linkedin.com/in/{{ value }}"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        {% when 'x_username' %}
+          <a href="https://x.com/{{ value }}"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a>
+        {% when 'scholar_userid' %}
+          <a href="https://scholar.google.com/citations?user={{ value }}"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+        {% when 'orcid_id' %}
+          <a href="https://orcid.org/{{ value }}"><i class="fa-brands fa-orcid" aria-hidden="true"></i>ORCID</a>
+        {% when 'cv_pdf' %}
+          <a href="{{ value | relative_url }}"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i>CV</a>
+      {% endcase %}
+    {% endif %}
+  {% endfor %}
+</p>
+{% if site.contact_note %}
+  <p class="contact-note">{{ site.contact_note }}</p>
+{% endif %}

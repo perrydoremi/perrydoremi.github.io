@@ -2,6 +2,7 @@
  * Homepage additions (site-local, not part of the al-folio gems)
  *
  *  - small colour touches that follow the palette in `_themes.scss`
+ *  - the row of contact links under the biography on the about page
  *  - the project list: one row per project with the thumbnail on the left and
  *    title / authors / venue / links on the right
  *
@@ -17,6 +18,30 @@ footer.fixed-bottom {
 // Content links darken on hover.
 .post a:hover {
   color: var(--global-hover-color);
+}
+
+// The contact links under the biography on the about page: icon + label.
+.contact-links {
+  margin: 1.25rem 0 0;
+  line-height: 2;
+
+  a {
+    display: inline-block;
+    margin-right: 1.1rem;
+    white-space: nowrap;
+  }
+
+  i {
+    margin-right: 0.35em;
+    font-size: 1.25em;
+    vertical-align: -0.1em;
+  }
+}
+
+.contact-note {
+  margin: 0.25rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.93rem;
 }
 
 // A titled block on the about page (e.g. "selected projects").
@@ -218,6 +243,14 @@ footer.fixed-bottom {
         text-decoration: underline;
       }
     }
+  }
+
+  // A link that is announced but not available yet, e.g. "Paper (coming soon)"
+  .project-link-soon {
+    padding: 0.2rem 0;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+    line-height: 1.4;
   }
 
   // Abstract / BibTeX text shown under a project on request

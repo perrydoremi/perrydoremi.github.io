@@ -1,17 +1,17 @@
 ---
 layout: about
-title: about
+title: Home # also the label of this page in the navigation bar
 permalink: /
-subtitle: PhD candidate at <a href='https://www.cornell.edu/'>Cornell University</a>
+subtitle: # an optional line shown under your name; HTML such as <a href='...'>...</a> is allowed
 
 profile:
   align: right
-  image: # TODO: put your photo in assets/img/ and write its file name here, e.g. prof_pic.jpg
+  image: ruiming.jpg # a file in assets/img/
   image_circular: false # crops the image to make it circular
   more_info: # TODO: optional lines shown under the photo (office, address); HTML such as <p>...</p> is allowed
 
 selected_papers: false # the site has no publications page; projects are listed below instead
-social: true # includes the contact icons from _data/socials.yml at the bottom of the page
+social: false # the theme's large icons at the bottom of the page; the contact links are placed under the biography instead (see below)
 
 announcements:
   enabled: false # set to true after adding news items to a _news/ folder
@@ -24,14 +24,18 @@ latest_posts:
   limit: 3
 ---
 
-I am a PhD candidate at [Cornell University](https://www.cornell.edu/).
+I’m Ruiming Du, a PhD candidate at [Cornell University](https://www.cornell.edu/) working with [Dr. Yu Jiang](https://cals.cornell.edu/people/yu-jiang) at the [Center for Agricultural Intelligence and Robotics (CAIR)](https://www.cair.cals.cornell.edu/). My research brings together robotics and AI for agriculture.
 
-<!-- TODO: write your biography here: department or field, advisor, research interests, background. Markdown and links work. -->
+Before coming to Cornell, I earned a master’s degree in agricultural engineering from Zhejiang University and a bachelor’s degree in mechanical engineering from China Agricultural University.
 
+I play badminton, I like drawing, and previously I’m the world’s top 1.1% mage of WOW Mythic+ ([rank 3999/363,653](https://raiderio.com/characters/us/illidan/Tyrandom?season=season-tww-2)) in TWW Season 2.
+
+{% include contact_links.liquid %}
+
+<!-- The full list from _projects/, with the "By date / Selected" switch. -->
 <div class="home-section">
   <div class="home-section-bar">
-    <h2>selected projects</h2>
-    <a href="{{ '/projects/' | relative_url }}">All projects</a>
+    <h2>Publications</h2>
   </div>
-  {% include project_list.liquid selected_only=true %}
+  {% include project_list.liquid %}
 </div>

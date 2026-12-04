@@ -1,6 +1,6 @@
 ---
 layout: page
-title: projects
+title: Projects # also the label of this page in the navigation bar
 permalink: /projects/
 description: # TODO: optional one-line description shown under the page title
 nav: true

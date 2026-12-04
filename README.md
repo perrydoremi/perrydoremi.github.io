@@ -2,7 +2,7 @@
 
 Personal academic homepage, built from the [al-folio](https://github.com/alshedivat/al-folio) template.
 
-Pages: **about** (`/`), **projects** (`/projects/`), **CV** (`/cv/`).
+Pages: **Home** (`/`) and **Projects** (`/projects/`). The **CV** page (`/cv/`) is switched off for now; delete `published: false` in `_pages/cv.md` to bring it back.
 
 ## What to fill in
 
@@ -11,9 +11,9 @@ Search the folder for `TODO` to find every blank. The main ones:
 | What                                         | Where                                               |
 | -------------------------------------------- | --------------------------------------------------- |
 | Biography, photo, lines under the photo      | `_pages/about.md`                                   |
-| GitHub, Google Scholar, LinkedIn links       | `_data/socials.yml` (uncomment the lines)           |
-| Projects                                     | `_projects/*.md` (two placeholder files to replace) |
-| CV                                           | `_data/cv.yml`; optional PDF link in `_pages/cv.md` |
+| GitHub, LinkedIn, X, Google Scholar links    | `_data/socials.yml` (uncomment the lines)           |
+| Projects                                     | `_projects/*.md`                                    |
+| CV (switched off for now)                    | `_data/cv.yml`; optional PDF link in `_pages/cv.md` |
 | Favicon emoji, search keywords, contact note | `_config.yml` → `icon`, `keywords`, `contact_note`  |
 
 The photo goes in `assets/img/` (then set `profile.image` in `_pages/about.md`); project thumbnails go in `assets/img/projects/`.

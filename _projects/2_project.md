@@ -1,23 +1,26 @@
 ---
-# PLACEHOLDER — replace the values below with a real project, or delete this file.
 # See 1_project.md for what each field does.
 layout: page
-title: Another project title
+title: Rethinking Field 3D Reconstruction in the Era of Agentic AI
 description:
 authors:
-  - Coauthor Name
   - Ruiming Du
-venue: Venue or journal name
-year: 2026
+  - Yiyuan Lin
+  - Tian Qiu
+  - Alan Zoubi
+  - Yu Jiang
+venue: WACV 2027 HARVEST-Vision workshop
+year: 2026 # groups it with the 2026 projects so it is listed after ARGO; the venue line already names the conference year
 note:
-img:
-selected: false
+img: assets/img/projects/rethinking_field_3d.mp4
+selected: true
 importance: 2
 redirect:
-links:
+links: # the paper is not public yet; fill in the url and remove `soon` when it is
   - name: Paper
     url:
-  - name: Code
+    soon: true
+  - name: Project page
     url:
 abstract:
 bibtex:

@@ -63,13 +63,25 @@
       </div>
     {% endif %}
 
-    {% if project.venue or project.year %}
+    {% comment %} The year is not added after the venue when the venue text already names a year (e.g. "WACV 2027 ..."). {% endcomment %}
+    {% assign show_year = true %}
+    {% unless project.year %}
+      {% assign show_year = false %}
+    {% endunless %}
+    {% assign venue_words = project.venue | split: ' ' %}
+    {% for word in venue_words %}
+      {% assign word_number = word | plus: 0 %}
+      {% if word_number > 1900 and word_number < 2100 %}
+        {% assign show_year = false %}
+      {% endif %}
+    {% endfor %}
+    {% if project.venue or show_year %}
       <div class="project-venue">
         {% if project.venue -%}
           <em>{{ project.venue }}</em>
-          {%- if project.year %},{% endif -%}
+          {%- if show_year %},{% endif -%}
         {%- endif %}
-        {{ project.year }}
+        {% if show_year %}{{ project.year }}{% endif %}
       </div>
     {% endif %}
 
@@ -89,6 +101,8 @@
           {% else %}
             <a href="{{ link.url | relative_url }}">{{ link.name }}</a>
           {% endif %}
+        {% elsif link.soon %}
+          <span class="project-link-soon">{{ link.name }} (coming soon)</span>
         {% endif %}
       {% endfor %}
       {% if project.abstract %}
