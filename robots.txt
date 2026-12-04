@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://perrydoremi.github.io/sitemap.xml
