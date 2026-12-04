@@ -24,7 +24,7 @@ latest_posts:
   limit: 3
 ---
 
-I’m Ruiming Du, a PhD candidate at [Cornell University](https://www.cornell.edu/) working with [Dr. Yu Jiang](https://cals.cornell.edu/people/yu-jiang) at the [Center for Agricultural Intelligence and Robotics (CAIR)](https://www.cair.cals.cornell.edu/). My research brings together robotics and AI for agriculture.
+I’m Ruiming Du, a PhD candidate at [Cornell University](https://www.cornell.edu/) working with [Dr. Yu Jiang](https://cals.cornell.edu/people/yu-jiang) at the [Center for Agricultural Robotics and Intelligence (CARI)](https://www.cair.cals.cornell.edu/). My research brings together robotics and AI for agriculture.
 
 Before coming to Cornell, I earned a master’s degree in agricultural engineering from Zhejiang University and a bachelor’s degree in mechanical engineering from China Agricultural University.
 
