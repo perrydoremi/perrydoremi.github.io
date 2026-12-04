@@ -21,7 +21,9 @@
         {% when 'x_username' %}
           <a href="https://x.com/{{ value }}"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a>
         {% when 'scholar_userid' %}
-          <a href="https://scholar.google.com/citations?user={{ value }}"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+          <a href="https://scholar.google.com/citations?user={{ value }}"
+            ><i class="fa-brands fa-google-scholar" aria-hidden="true"></i>Google Scholar</a
+          >
         {% when 'orcid_id' %}
           <a href="https://orcid.org/{{ value }}"><i class="fa-brands fa-orcid" aria-hidden="true"></i>ORCID</a>
         {% when 'cv_pdf' %}
