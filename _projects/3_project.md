@@ -16,10 +16,9 @@ img: assets/img/projects/grapevine.mp4 # a silent looping clip; mp4 and webm thu
 selected: true
 importance: 3
 redirect:
-links: # fill in the Paper url and remove `soon` when the paper is public
+links:
   - name: Paper
-    url:
-    soon: true
+    url: https://openaccess.thecvf.com/content/WACV2027W/HARVEST-Vision/papers/Lin_3D_Grapevine_Disease_Quantification_and_Mapping_WACVW_2027_paper.pdf
   - name: Code
     url: https://github.com/YiyuanLinXX/3D_Vineyard_Reconstruction
 abstract:

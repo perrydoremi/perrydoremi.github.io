@@ -16,10 +16,9 @@ img: assets/img/projects/rethinking_field_3d.mp4
 selected: true
 importance: 2
 redirect:
-links: # the paper is not public yet; fill in the url and remove `soon` when it is
+links:
   - name: Paper
-    url:
-    soon: true
+    url: https://openaccess.thecvf.com/content/WACV2027W/HARVEST-Vision/papers/Du_Rethinking_Field_3D_Reconstruction_in_the_Era_of_Agentic_AI_WACVW_2027_paper.pdf
   - name: Code
     url: https://github.com/perrydoremi/Rethink_Field_3DRecon
   - name: Project page
